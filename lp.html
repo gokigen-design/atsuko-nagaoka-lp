@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>長岡篤子 | パーソナルスタイリング</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-bg: #FAF7F2;
+    --color-bg-alt: #F1ECE3;
+    --color-text: #2B2A27;
+    --color-text-soft: #5C5951;
+    --color-line: #D9D2C4;
+    --color-accent: #8B7E6A;
+    --font-serif: 'Shippori Mincho', 'Noto Serif JP', serif;
+    --font-sans: 'Noto Sans JP', sans-serif;
+    --font-en: 'Cormorant Garamond', serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 2.0;
+    color: var(--color-text);
+    background: var(--color-bg);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .container-narrow {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* 共通：セクション */
+  section {
+    padding: 140px 0;
+  }
+
+  @media (max-width: 768px) {
+    section { padding: 90px 0; }
+    .container, .container-narrow { padding: 0 24px; }
+  }
+
+  /* 共通：見出し */
+  .section-label {
+    font-family: var(--font-en);
+    font-size: 13px;
+    letter-spacing: 0.4em;
+    color: var(--color-accent);
+    text-transform: uppercase;
+    font-weight: 300;
+    text-align: center;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  h2 {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.8;
+    letter-spacing: 0.1em;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  @media (max-width: 768px) {
+    h2 { font-size: 22px; }
+  }
+
+  .lead {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    line-height: 2.2;
+    text-align: center;
+    color: var(--color-text-soft);
+    margin-bottom: 64px;
+    font-weight: 400;
+  }
+
+  /* フェードイン */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 1.4s ease, transform 1.4s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ヘッダー */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 40px;
+    z-index: 100;
+    background: rgba(250, 247, 242, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  header .logo {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    letter-spacing: 0.3em;
+    font-weight: 500;
+  }
+
+  /* ヒーロー */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 32px 80px;
+    position: relative;
+    background-image: url('bd.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(250, 247, 242, 0.55) 0%, rgba(250, 247, 242, 0.35) 100%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 1; }
+  .hero-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .hero-text {
+    padding-left: 20px;
+  }
+  .hero-en {
+    font-family: var(--font-en);
+    font-size: 14px;
+    letter-spacing: 0.5em;
+    color: var(--color-accent);
+    margin-bottom: 40px;
+    font-style: italic;
+    font-weight: 300;
+  }
+  .hero-catch {
+    font-family: var(--font-serif);
+    font-size: 34px;
+    line-height: 1.8;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    margin-bottom: 40px;
+    color: var(--color-text);
+  }
+  .hero-sub {
+    font-size: 14px;
+    line-height: 2.2;
+    color: var(--color-text-soft);
+    margin-bottom: 56px;
+    letter-spacing: 0.1em;
+  }
+  .hero-visual {
+    aspect-ratio: 3/4;
+    background-color: #E8E1D3;
+    background-image:
+      url('people.png'),
+      linear-gradient(135deg, #E8E1D3 0%, #D4C9B3 100%);
+    background-size: 110% auto, cover;
+    background-position: center bottom, center;
+    background-repeat: no-repeat, no-repeat;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 30% 40%, rgba(255,255,255,0.25) 0%, transparent 50%),
+      radial-gradient(circle at 70% 70%, rgba(139,126,106,0.15) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-visual-label {
+    position: absolute;
+    bottom: 32px;
+    left: 32px;
+    font-family: var(--font-en);
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    color: var(--color-text);
+    font-style: italic;
+    opacity: 0.6;
+  }
+
+  @media (max-width: 768px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    .hero-text { padding-left: 0; order: 2; }
+    .hero-visual { order: 1; aspect-ratio: 4/5; }
+    .hero-catch { font-size: 24px; }
+  }
+
+  /* CTAボタン */
+  .cta-btn {
+    display: inline-block;
+    padding: 20px 56px;
+    background: var(--color-text);
+    color: var(--color-bg);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    font-weight: 400;
+    transition: all 0.5s ease;
+    border: 1px solid var(--color-text);
+  }
+  .cta-btn:hover {
+    background: transparent;
+    color: var(--color-text);
+  }
+  .cta-btn.outline {
+    background: transparent;
+    color: var(--color-text);
+  }
+  .cta-btn.outline:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  /* 共感 */
+  .empathy {
+    background-image: linear-gradient(135deg, rgba(241, 236, 227, 0.85) 0%, rgba(241, 236, 227, 0.75) 100%), url('bd.jpg');
+    background-size: cover, cover;
+    background-position: center, center;
+    background-attachment: scroll, fixed;
+  }
+  .worry-list {
+    max-width: 580px;
+    margin: 0 auto;
+    list-style: none;
+  }
+  .worry-list li {
+    padding: 24px 0 24px 48px;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 15px;
+    line-height: 1.9;
+    position: relative;
+    color: var(--color-text-soft);
+  }
+  .worry-list li:last-child { border-bottom: none; }
+  .worry-list li::before {
+    content: '';
+    position: absolute;
+    left: 16px;
+    top: 38px;
+    width: 16px;
+    height: 1px;
+    background: var(--color-accent);
+  }
+
+  /* 未来 */
+  .future-list {
+    max-width: 580px;
+    margin: 0 auto;
+    list-style: none;
+  }
+  .future-list li {
+    padding: 28px 0 28px 56px;
+    font-family: var(--font-serif);
+    font-size: 16px;
+    line-height: 2.0;
+    position: relative;
+    color: var(--color-text);
+  }
+  .future-list li::before {
+    content: '';
+    position: absolute;
+    left: 16px;
+    top: 42px;
+    width: 24px;
+    height: 24px;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238B7E6A' stroke-width='0.8'><circle cx='12' cy='12' r='10'/><path d='M8 12l3 3 5-6'/></svg>") no-repeat center;
+    background-size: contain;
+  }
+
+  /* 転換期メッセージ */
+  .transition {
+    background-image: linear-gradient(135deg, rgba(241, 236, 227, 0.8) 0%, rgba(241, 236, 227, 0.7) 100%), url('bd.jpg');
+    background-size: cover, cover;
+    background-position: center, center;
+    background-attachment: scroll, fixed;
+    text-align: center;
+  }
+  .transition-body {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    line-height: 2.4;
+    color: var(--color-text);
+    max-width: 640px;
+    margin: 0 auto;
+    letter-spacing: 0.08em;
+  }
+  .transition-body p { margin-bottom: 32px; }
+  .transition-body p:last-child { margin-bottom: 0; }
+  .ornament {
+    display: block;
+    margin: 0 auto 48px;
+    width: 40px;
+    height: 1px;
+    background: var(--color-accent);
+    position: relative;
+  }
+  .ornament::before, .ornament::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    top: -1.5px;
+  }
+  .ornament::before { left: -8px; }
+  .ornament::after { right: -8px; }
+
+  /* サービス */
+  .service-card {
+    max-width: 780px;
+    margin: 0 auto;
+    background: var(--color-bg);
+    padding: 80px 72px;
+    border: 1px solid var(--color-line);
+  }
+  .service-name {
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: 22px;
+    letter-spacing: 0.15em;
+    font-weight: 400;
+    margin-bottom: 20px;
+  }
+  .service-price {
+    text-align: center;
+    font-family: var(--font-en);
+    font-size: 32px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+  .service-price-label {
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: var(--color-text-soft);
+    margin-bottom: 64px;
+  }
+  .service-steps {
+    list-style: none;
+  }
+  .service-steps li {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 24px;
+    padding: 28px 0;
+    border-top: 1px solid var(--color-line);
+    align-items: start;
+  }
+  .service-steps li:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .step-num {
+    font-family: var(--font-en);
+    font-size: 24px;
+    color: var(--color-accent);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.3;
+  }
+  .step-content h4 {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    letter-spacing: 0.08em;
+  }
+  .step-content p {
+    font-size: 14px;
+    color: var(--color-text-soft);
+    line-height: 1.9;
+  }
+
+  @media (max-width: 768px) {
+    .service-card { padding: 56px 28px; }
+    .service-steps li { grid-template-columns: 56px 1fr; gap: 16px; }
+  }
+
+  /* プロフィール */
+  .profile {
+    background-image: linear-gradient(135deg, rgba(241, 236, 227, 0.85) 0%, rgba(241, 236, 227, 0.75) 100%), url('bd.jpg');
+    background-size: cover, cover;
+    background-position: center, center;
+    background-attachment: scroll, fixed;
+  }
+  .profile-inner {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 80px;
+    align-items: start;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .profile-photo {
+    aspect-ratio: 3/4;
+    background-color: #D9D2C4;
+    background-image:
+      url('people.png'),
+      linear-gradient(135deg, #D9D2C4 0%, #B8AD95 100%);
+    background-size: 115% auto, cover;
+    background-position: center bottom, center;
+    background-repeat: no-repeat, no-repeat;
+    position: relative;
+    overflow: hidden;
+  }
+  .profile-photo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 30%, rgba(255,255,255,0.25) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .profile-label {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    font-family: var(--font-en);
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    color: var(--color-text);
+    font-style: italic;
+    opacity: 0.6;
+  }
+  .profile-content h2 {
+    text-align: left;
+    margin-bottom: 40px;
+  }
+  .profile-content p {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    line-height: 2.3;
+    color: var(--color-text);
+    margin-bottom: 24px;
+    letter-spacing: 0.06em;
+  }
+  .profile-name {
+    font-family: var(--font-en);
+    font-size: 13px;
+    letter-spacing: 0.4em;
+    color: var(--color-accent);
+    font-style: italic;
+    margin-top: 32px;
+  }
+
+  @media (max-width: 768px) {
+    .profile-inner { grid-template-columns: 1fr; gap: 40px; }
+    .profile-photo { max-width: 280px; margin: 0 auto; }
+    .profile-content h2 { text-align: center; }
+  }
+
+  /* お客様の声 */
+  .voices {
+    text-align: center;
+  }
+  .voices-placeholder {
+    max-width: 580px;
+    margin: 0 auto;
+    padding: 80px 40px;
+    border: 1px solid var(--color-line);
+    background: var(--color-bg);
+  }
+  .voices-placeholder p {
+    font-family: var(--font-serif);
+    color: var(--color-text-soft);
+    font-size: 15px;
+    line-height: 2.0;
+  }
+
+  /* FAQ */
+  .faq {
+    background-image: linear-gradient(135deg, rgba(241, 236, 227, 0.85) 0%, rgba(241, 236, 227, 0.75) 100%), url('bd.jpg');
+    background-size: cover, cover;
+    background-position: center, center;
+    background-attachment: scroll, fixed;
+  }
+  .faq-list {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--color-line);
+    padding: 36px 0;
+  }
+  .faq-item:first-child { border-top: 1px solid var(--color-line); }
+  .faq-q {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    line-height: 1.8;
+    font-weight: 500;
+    margin-bottom: 16px;
+    padding-left: 40px;
+    position: relative;
+    letter-spacing: 0.06em;
+  }
+  .faq-q::before {
+    content: 'Q.';
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: var(--font-en);
+    font-size: 18px;
+    font-style: italic;
+    color: var(--color-accent);
+    font-weight: 400;
+  }
+  .faq-a {
+    font-size: 14px;
+    line-height: 2.0;
+    color: var(--color-text-soft);
+    padding-left: 40px;
+    position: relative;
+  }
+  .faq-a::before {
+    content: 'A.';
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: var(--font-en);
+    font-size: 16px;
+    font-style: italic;
+    color: var(--color-accent);
+  }
+
+  /* 最終CTA */
+  .final-cta {
+    text-align: center;
+    background: var(--color-bg);
+  }
+  .final-cta .lead {
+    margin-bottom: 56px;
+  }
+
+  /* フッター */
+  footer {
+    padding: 60px 32px 40px;
+    text-align: center;
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+  footer .logo {
+    font-family: var(--font-serif);
+    font-size: 14px;
+    letter-spacing: 0.3em;
+    margin-bottom: 16px;
+  }
+  footer .copy {
+    font-family: var(--font-en);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    opacity: 0.6;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ATSUKO NAGAOKA</div>
+</header>
+
+<!-- ヒーロー -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text fade-in">
+      <div class="hero-en">Personal Styling</div>
+      <h1 class="hero-catch">
+        私史上いちばん<br>
+        好きな自分に<br>
+        出会えるスタイリングを
+      </h1>
+      <p class="hero-sub">
+        40代・50代から、もう一度ときめく<br>
+        大人のためのパーソナルスタイリング
+      </p>
+      <a href="#cta" class="cta-btn">ショッピング同行の予約をする</a>
+    </div>
+    <div class="hero-visual fade-in">
+      <div class="hero-visual-label">ATSUKO NAGAOKA — STYLIST</div>
+    </div>
+  </div>
+</section>
+
+<!-- 共感 -->
+<section class="empathy">
+  <div class="container-narrow">
+    <div class="section-label fade-in">Your Concerns</div>
+    <h2 class="fade-in">クローゼットは満たされているのに、<br>心は満たされない。</h2>
+    <p class="lead fade-in">
+      キャリアも、家庭も、大切な人のお世話も。<br>
+      あらゆる場面で役割を果たしてきた私たち。<br>
+      でも、ふと鏡の前で立ち止まる瞬間はありませんか。
+    </p>
+    <ul class="worry-list fade-in">
+      <li>朝、クローゼットを開けても「着るものがない」</li>
+      <li>似合うものがわからず、つい無難な色ばかり選んでしまう</li>
+      <li>気づけば、同じようなデザインの服ばかり増えていく</li>
+      <li>若い頃はおしゃれが好きだったのに、今は「どうせ」と諦めがち</li>
+      <li>大事な場面で、自分に自信を持って立ちたいのに</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 未来 -->
+<section class="future">
+  <div class="container-narrow">
+    <div class="section-label fade-in">Your Future</div>
+    <h2 class="fade-in">「似合わない」は、<br>ただ出会っていないだけ。</h2>
+    <p class="lead fade-in">
+      長年の思い込みを、そっと手放した先に。<br>
+      今まで見てこなかった、あなたがきっといます。
+    </p>
+    <ul class="future-list fade-in">
+      <li>これまで手に取らなかった一着に、思わずときめく</li>
+      <li>「こんな色も似合うんだ」と、鏡の中の自分に出会い直す</li>
+      <li>お客さまやご家族から「雰囲気が変わったね」と言われる</li>
+      <li>忙しい毎日の中で、ファッションが心の栄養になる</li>
+      <li>自分を大切にする時間が、人生の楽しみのひとつになる</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 転換期メッセージ -->
+<section class="transition">
+  <div class="container-narrow">
+    <div class="section-label fade-in">Message</div>
+    <h2 class="fade-in">40代・50代は、<br>人生の第二章。</h2>
+    <span class="ornament fade-in"></span>
+    <div class="transition-body fade-in">
+      <p>
+        仕事のかたち、家族のかたち、体のかたち。<br>
+        あらゆるものが少しずつ変わっていくこの時期に、<br>
+        「昔のまま」でも「諦める」のでもない、<br>
+        今のあなたに似合う装いがあります。
+      </p>
+      <p>
+        年齢を重ねたからこそ出会える、<br>
+        上品さ・知性・余裕。<br>
+        その魅力をいちばん引き出すのが、<br>
+        今の自分に合ったスタイリングです。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- サービス -->
+<section class="service">
+  <div class="container">
+    <div class="section-label fade-in">Service</div>
+    <h2 class="fade-in">サービスのご案内</h2>
+    <div class="service-card fade-in">
+      <div class="service-name">パーソナルスタイリング<br>ショッピング同行</div>
+      <div class="service-price">¥15,000</div>
+      <div class="service-price-label">TAX INCLUDED</div>
+      <ul class="service-steps">
+        <li>
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h4>カウンセリング</h4>
+            <p>ライフスタイル・お悩み・理想の姿をお伺いします</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h4>ワードローブ診断</h4>
+            <p>今あるお洋服を最大限活かす提案</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h4>ショッピング同行</h4>
+            <p>「買って後悔」しない、本当に似合う一着選び</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h4>アフターフォロー</h4>
+            <p>迷った時にいつでもご相談いただけます</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- プロフィール -->
+<section class="profile">
+  <div class="container">
+    <div class="section-label fade-in">Profile</div>
+    <div class="profile-inner">
+      <div class="profile-photo fade-in">
+        <div class="profile-label">ATSUKO NAGAOKA</div>
+      </div>
+      <div class="profile-content fade-in">
+        <h2>はじめまして、<br>長岡篤子です</h2>
+        <p>大手金融機関で20年勤務。数字と責任の世界で、女性リーダーとして走り続けてきました。</p>
+        <p>子どもたちが巣立ったその年、今度は親の介護という、新しい役割が始まりました。</p>
+        <p>仕事、家族、介護。自分のことを後回しにする毎日の中で、ある日ふと、気に入った一枚のブラウスに袖を通しました。心が、ふっと軽くなったんです。</p>
+        <p>「服って、こんなに人を癒してくれるんだ」そこからパーソナルスタイリングの道を歩み始めました。</p>
+        <p>頑張っている女性こそ、自分のために服を選ぶ時間を持ってほしい。それが、私の夢であり、仕事です。</p>
+        <div class="profile-name">ATSUKO NAGAOKA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- お客様の声 -->
+<section class="voices">
+  <div class="container-narrow">
+    <div class="section-label fade-in">Voices</div>
+    <h2 class="fade-in">スタイリングを体験された方の声</h2>
+    <div class="voices-placeholder fade-in">
+      <p>お客様の声が揃い次第、<br>こちらにご紹介させていただきます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container-narrow">
+    <div class="section-label fade-in">FAQ</div>
+    <h2 class="fade-in">よくあるご質問</h2>
+    <div class="faq-list fade-in">
+      <div class="faq-item">
+        <div class="faq-q">服装に自信がありません。それでも大丈夫ですか？</div>
+        <div class="faq-a">もちろんです。「自信がない」からこそ始まるスタイリングです。一緒にゆっくりお話しながら進めていきますので、ご安心ください。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">普段着ている服のジャンルが決まっていません。</div>
+        <div class="faq-a">お仕事用・プライベート・特別な日、それぞれのシーンに合わせてご提案します。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">ショッピング同行はどちらで行いますか？</div>
+        <div class="faq-a">お住まいに近いエリア、またはご希望のショッピングエリアでお待ち合わせいたします。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">予約変更はできますか？</div>
+        <div class="faq-a">はい、お気軽にご相談ください。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 最終CTA -->
+<section class="final-cta" id="cta">
+  <div class="container-narrow">
+    <div class="section-label fade-in">Contact</div>
+    <h2 class="fade-in">まずは、<br>お話を聞かせてください。</h2>
+    <p class="lead fade-in">
+      「こんなことで相談していいのかな」<br>
+      そう思われる方こそ、ぜひ。<br><br>
+      無料のカウンセリングでは、<br>
+      今の装いへのお悩みや、なりたい姿を<br>
+      じっくりお伺いします。
+    </p>
+    <div class="fade-in">
+      <a href="#" class="cta-btn">無料カウンセリングを予約する</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">ATSUKO NAGAOKA</div>
+  <div class="copy">© PERSONAL STYLING</div>
+</footer>
+
+<script>
+  // フェードイン
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
